@@ -70,20 +70,9 @@ apiKeyForm.addEventListener("submit", (e) => {
   overlay.classList.add("hidden");
 });
 
-// Auto-load API key: prefer cached, otherwise ask backend config (served from server.py reading .env).
+// Auto-load API key: prefer server config (Replit Secrets), fallback to cached.
 (async function initApiKey() {
-  try {
-    const cached = localStorage.getItem("openai_key_cached");
-    if (cached && cached.startsWith("sk-")) {
-      state.apiKey = cached;
-      apiKeyInput.value = cached;
-      overlay.classList.add("hidden");
-      return;
-    }
-  } catch (err) {
-    console.warn("Could not read cached key:", err);
-  }
-
+  // First, try to get API key from server (Replit Secrets)
   try {
     const res = await fetch("/config", { method: "GET" });
     if (res.ok) {
@@ -97,10 +86,24 @@ apiKeyForm.addEventListener("submit", (e) => {
         } catch (err) {
           console.warn("Could not cache key from config:", err);
         }
+        return;
       }
     }
   } catch (err) {
     console.warn("Config key fetch failed:", err);
+  }
+
+  // Fallback to cached key if server doesn't provide one
+  try {
+    const cached = localStorage.getItem("openai_key_cached");
+    if (cached && cached.startsWith("sk-")) {
+      state.apiKey = cached;
+      apiKeyInput.value = cached;
+      overlay.classList.add("hidden");
+      return;
+    }
+  } catch (err) {
+    console.warn("Could not read cached key:", err);
   }
 })();
 
