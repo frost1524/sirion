@@ -9,10 +9,15 @@ PORT = int(os.environ.get("PORT", "5000"))
 
 
 def load_env_key():
+    # Prioritize environment variable (Replit Secrets) over .env file
+    key = os.environ.get("OPENAI_API_KEY")
+    if key:
+        return key
+    
+    # Fallback to .env file for local development
     env_path = ROOT / ".env"
     if not env_path.exists():
         return None
-    key = None
     for line in env_path.read_text().splitlines():
         line = line.strip()
         if not line or line.startswith("#") or "=" not in line:
@@ -21,9 +26,8 @@ def load_env_key():
         name = name.strip()
         value = value.strip().strip('"').strip("'")
         if name in ("OPENAI_API_KEY", "API_KEY"):
-            key = value
-            break
-    return key
+            return value
+    return None
 
 
 class Handler(SimpleHTTPRequestHandler):
