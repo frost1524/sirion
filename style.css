@@ -34,6 +34,23 @@ main.two-pane {
   gap: 16px;
 }
 
+main.grid-layout {
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 20px;
+}
+
+.grid-top-row,
+.grid-bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.grid-item {
+  height: fit-content;
+}
+
 .column {
   display: grid;
   gap: 16px;
@@ -496,6 +513,14 @@ pre {
   font-size: 13px;
 }
 
+/* Citations Panel */
+.citations-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 200px;
+}
+
 @media (max-width: 720px) {
   header {
     flex-direction: column;
@@ -511,6 +536,19 @@ pre {
 
   main.two-pane {
     grid-template-columns: 1fr;
+  }
+
+  main.grid-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .grid-top-row,
+  .grid-bottom-row {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
 }
 
