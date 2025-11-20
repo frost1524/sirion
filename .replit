@@ -32,3 +32,11 @@ outputType = "webview"
 [[ports]]
 localPort = 5000
 externalPort = 80
+
+[[ports]]
+localPort = 36493
+externalPort = 3000
+
+[deployment]
+deploymentTarget = "autoscale"
+run = ["python", "server.py"]
