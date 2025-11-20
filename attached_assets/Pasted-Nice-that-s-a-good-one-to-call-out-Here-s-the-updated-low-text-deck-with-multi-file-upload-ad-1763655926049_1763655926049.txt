@@ -1,0 +1,69 @@
+Nice, that’s a good one to call out. Here’s the **updated, low-text deck** with multi-file upload added.
+
+---
+
+### Slide 1 – User Targeted
+
+**Primary Users**
+
+* **Legal / Contract Managers** – Need fast, clause-level answers.
+* **In-house Counsel** – Need grounded answers with clear citations.
+
+**Secondary Users**
+
+* **Procurement / Sales Owners** – Need quick deal terms (SLA, termination, liability).
+* **Compliance Teams** – Need region-specific regulatory checks.
+
+**Special Segment**
+
+* **Global & Voice-first Users** – Multilingual + hands-free usage.
+
+---
+
+### Slide 2 – Features Created & Problems Solved
+
+| Problem                               | Feature (MVP)                                |
+| ------------------------------------- | -------------------------------------------- |
+| AI hallucination / made-up text       | RAG over Sirion contracts + Responses API    |
+| No traceability to source clause      | Citations with inline clause preview         |
+| Mixed languages (queries vs docs)     | Multilingual query + answer support          |
+| Geo-specific compliance questions     | Regulatory RAG by geography (EU/US/India)    |
+| Need answers across many related docs | **Multi-file upload & unified search index** |
+| Low adoption / accessibility          | Voice input + “Speak answer” output          |
+
+(You can show each row as a pill/callout instead of a dense table.)
+
+---
+
+### Slide 3 – Technical Details (High Level)
+
+* **Data & Indexing**
+
+  * Single or **multi-file upload** → text chunks → **OpenAI Vector Store** (with metadata).
+
+* **Retrieval & Grounding (RAG)**
+
+  * **File Search tool** + vector store to pull top-k relevant chunks across all uploaded files.
+
+* **Answer Generation**
+
+  * **OpenAI Responses API** with tools:
+
+    * Uses only retrieved text.
+    * Returns answer + list of cited chunks.
+
+* **Multilingual & Voice**
+
+  * Language detection + translation layer around RAG.
+  * STT for voice input, TTS for per-answer “Speak” button.
+
+---
+
+### Slide 4 – User Flow
+
+1. **Open Conversational Search** (choose Text or Voice).
+2. **Upload one or multiple files** *or* select contracts from Sirion.
+3. **Ask a question** (optional filters: contract / folder / geography).
+4. System runs **RAG** → retrieves clauses (and regulations if needed).
+5. **Answer shown**: short summary + bullets + citation chips with clause preview.
+6. User taps **“Speak”** for audio or **asks follow-ups** in the same thread.

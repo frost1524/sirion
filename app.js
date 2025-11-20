@@ -620,3 +620,99 @@ function renderPreviewSelector() {
     previewSelect.appendChild(opt);
   });
 }
+
+// Multi-page navigation system - Initialize after DOM is ready
+document.addEventListener("DOMContentLoaded", function() {
+  const pages = ["conversational-search", "user-targeted", "features", "technical", "user-flow"];
+  let currentPageIndex = 0;
+
+  function switchToPage(pageId) {
+    // Hide all pages
+    document.querySelectorAll(".page-container").forEach((page) => {
+      page.classList.remove("active");
+    });
+
+    // Show selected page
+    const targetPage = document.getElementById(pageId);
+    if (targetPage) {
+      targetPage.classList.add("active");
+      currentPageIndex = parseInt(targetPage.dataset.pageIndex, 10);
+    }
+
+    // Update nav tabs
+    document.querySelectorAll(".nav-tab").forEach((tab) => {
+      tab.classList.remove("active");
+      if (tab.dataset.page === pageId) {
+        tab.classList.add("active");
+      }
+    });
+
+    // Update prev/next button states
+    updateNavButtons();
+
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function updateNavButtons() {
+    const prevBtn = document.getElementById("prev-page");
+    const nextBtn = document.getElementById("next-page");
+
+    if (prevBtn) {
+      prevBtn.disabled = currentPageIndex === 0;
+    }
+
+    if (nextBtn) {
+      nextBtn.disabled = currentPageIndex === pages.length - 1;
+    }
+  }
+
+  // Tab click handlers
+  document.querySelectorAll(".nav-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const pageId = tab.dataset.page;
+      switchToPage(pageId);
+    });
+  });
+
+  // Prev/Next button handlers
+  const prevBtn = document.getElementById("prev-page");
+  const nextBtn = document.getElementById("next-page");
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      if (currentPageIndex > 0) {
+        switchToPage(pages[currentPageIndex - 1]);
+      }
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      if (currentPageIndex < pages.length - 1) {
+        switchToPage(pages[currentPageIndex + 1]);
+      }
+    });
+  }
+
+  // Keyboard navigation (optional enhancement)
+  document.addEventListener("keydown", (e) => {
+    // Alt/Option + Left Arrow = Previous page
+    if (e.altKey && e.key === "ArrowLeft" && currentPageIndex > 0) {
+      e.preventDefault();
+      switchToPage(pages[currentPageIndex - 1]);
+    }
+    // Alt/Option + Right Arrow = Next page
+    if (e.altKey && e.key === "ArrowRight" && currentPageIndex < pages.length - 1) {
+      e.preventDefault();
+      switchToPage(pages[currentPageIndex + 1]);
+    }
+  });
+
+  // Initialize: sync with the initially active page and update button states
+  const activePage = document.querySelector(".page-container.active");
+  if (activePage) {
+    currentPageIndex = parseInt(activePage.dataset.pageIndex, 10);
+  }
+  updateNavButtons();
+});

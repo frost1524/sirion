@@ -11,6 +11,24 @@
 </head>
   <body>
     <div class="background-accent"></div>
+    
+    <nav class="top-nav">
+      <div class="nav-container">
+        <div class="nav-tabs">
+          <button class="nav-tab active" data-page="conversational-search">Conversational Search AI</button>
+          <button class="nav-tab" data-page="user-targeted">User Targeted</button>
+          <button class="nav-tab" data-page="features">Features & Problems Solved</button>
+          <button class="nav-tab" data-page="technical">Technical Details</button>
+          <button class="nav-tab" data-page="user-flow">User Flow</button>
+        </div>
+        <div class="nav-controls">
+          <button class="nav-btn" id="prev-page">← Previous</button>
+          <button class="nav-btn" id="next-page">Next →</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="page-container active" id="conversational-search" data-page-index="0">
     <header>
       <div>
         <p class="eyebrow">Contract QA</p>
@@ -165,6 +183,243 @@
         </section>
       </div>
     </main>
+    </div>
+
+    <div class="page-container" id="user-targeted" data-page-index="1">
+      <header>
+        <h1>User Targeted</h1>
+        <p class="subhead">Understanding who uses this system and how</p>
+      </header>
+      <main class="content-page">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Primary Users</h2>
+            <div class="badge">Core</div>
+          </div>
+          <div class="user-grid">
+            <div class="user-card">
+              <h3>Legal / Contract Managers</h3>
+              <p>Need fast, clause-level answers.</p>
+            </div>
+            <div class="user-card">
+              <h3>In-house Counsel</h3>
+              <p>Need grounded answers with clear citations.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Secondary Users</h2>
+            <div class="badge tone">Extended</div>
+          </div>
+          <div class="user-grid">
+            <div class="user-card">
+              <h3>Procurement / Sales Owners</h3>
+              <p>Need quick deal terms (SLA, termination, liability).</p>
+            </div>
+            <div class="user-card">
+              <h3>Compliance Teams</h3>
+              <p>Need region-specific regulatory checks.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Special Segment</h2>
+            <div class="badge">Global</div>
+          </div>
+          <div class="user-card special">
+            <h3>Global & Voice-first Users</h3>
+            <p>Multilingual + hands-free usage.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="page-container" id="features" data-page-index="2">
+      <header>
+        <h1>Features Created & Problems Solved</h1>
+        <p class="subhead">How we address key challenges</p>
+      </header>
+      <main class="content-page">
+        <section class="panel">
+          <div class="features-table">
+            <div class="feature-row">
+              <div class="problem-col">
+                <h3>Problem</h3>
+                <p>AI hallucination / made-up text</p>
+              </div>
+              <div class="solution-col">
+                <h3>Feature (MVP)</h3>
+                <p>RAG over Sirion contracts + Responses API</p>
+              </div>
+            </div>
+            <div class="feature-row">
+              <div class="problem-col">
+                <h3>Problem</h3>
+                <p>No traceability to source clause</p>
+              </div>
+              <div class="solution-col">
+                <h3>Feature (MVP)</h3>
+                <p>Citations with inline clause preview</p>
+              </div>
+            </div>
+            <div class="feature-row">
+              <div class="problem-col">
+                <h3>Problem</h3>
+                <p>Mixed languages (queries vs docs)</p>
+              </div>
+              <div class="solution-col">
+                <h3>Feature (MVP)</h3>
+                <p>Multilingual query + answer support</p>
+              </div>
+            </div>
+            <div class="feature-row">
+              <div class="problem-col">
+                <h3>Problem</h3>
+                <p>Geo-specific compliance questions</p>
+              </div>
+              <div class="solution-col">
+                <h3>Feature (MVP)</h3>
+                <p>Regulatory RAG by geography (EU/US/India)</p>
+              </div>
+            </div>
+            <div class="feature-row">
+              <div class="problem-col">
+                <h3>Problem</h3>
+                <p>Need answers across many related docs</p>
+              </div>
+              <div class="solution-col">
+                <h3>Feature (MVP)</h3>
+                <p><strong>Multi-file upload & unified search index</strong></p>
+              </div>
+            </div>
+            <div class="feature-row">
+              <div class="problem-col">
+                <h3>Problem</h3>
+                <p>Low adoption / accessibility</p>
+              </div>
+              <div class="solution-col">
+                <h3>Feature (MVP)</h3>
+                <p>Voice input + "Speak answer" output</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="page-container" id="technical" data-page-index="3">
+      <header>
+        <h1>Technical Details</h1>
+        <p class="subhead">High-level architecture overview</p>
+      </header>
+      <main class="content-page">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Data & Indexing</h2>
+            <div class="badge">Storage</div>
+          </div>
+          <div class="tech-content">
+            <p>Single or <strong>multi-file upload</strong> → text chunks → <strong>OpenAI Vector Store</strong> (with metadata).</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Retrieval & Grounding (RAG)</h2>
+            <div class="badge tone">Search</div>
+          </div>
+          <div class="tech-content">
+            <p><strong>File Search tool</strong> + vector store to pull top-k relevant chunks across all uploaded files.</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Answer Generation</h2>
+            <div class="badge">AI</div>
+          </div>
+          <div class="tech-content">
+            <p><strong>OpenAI Responses API</strong> with tools:</p>
+            <ul>
+              <li>Uses only retrieved text.</li>
+              <li>Returns answer + list of cited chunks.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Multilingual & Voice</h2>
+            <div class="badge">Accessibility</div>
+          </div>
+          <div class="tech-content">
+            <ul>
+              <li>Language detection + translation layer around RAG.</li>
+              <li>STT for voice input, TTS for per-answer "Speak" button.</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="page-container" id="user-flow" data-page-index="4">
+      <header>
+        <h1>User Flow</h1>
+        <p class="subhead">Step-by-step user journey</p>
+      </header>
+      <main class="content-page">
+        <section class="panel">
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h3>Open Conversational Search</h3>
+                <p>Choose Text or Voice input mode.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h3>Upload Files</h3>
+                <p>Upload one or multiple files <em>or</em> select contracts from Sirion.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h3>Ask a Question</h3>
+                <p>Optional filters: contract / folder / geography.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h3>System Runs RAG</h3>
+                <p>Retrieves clauses (and regulations if needed).</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="step-number">5</div>
+              <div class="step-content">
+                <h3>Answer Shown</h3>
+                <p>Short summary + bullets + citation chips with clause preview.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="step-number">6</div>
+              <div class="step-content">
+                <h3>Interact</h3>
+                <p>User taps <strong>"Speak"</strong> for audio or <strong>asks follow-ups</strong> in the same thread.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
 
   <div id="api-overlay" class="overlay">
     <div class="overlay-card">
