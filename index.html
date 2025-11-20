@@ -38,9 +38,10 @@
       <div class="pill warning">API key never leaves your browser.</div>
     </header>
 
-    <main class="two-pane">
-      <div class="column left-pane">
-        <section class="panel">
+    <main class="grid-layout">
+      <!-- Top Row: File Upload (left) | Preview (right) -->
+      <div class="grid-top-row">
+        <section class="panel grid-item">
           <div class="panel-head">
             <div>
               <p class="eyebrow">Step 1</p>
@@ -96,12 +97,12 @@
           </form>
         </section>
 
-        <section class="panel compact-panel">
+        <section class="panel grid-item">
           <div class="panel-head">
             <div>
               <p class="eyebrow">Document</p>
               <h2>Preview</h2>
-              <p class="hint">Local-only preview; clickable citations will show text on the left.</p>
+              <p class="hint">Local-only preview; view uploaded documents.</p>
             </div>
             <div class="badge tone">Viewer</div>
           </div>
@@ -117,8 +118,9 @@
         </section>
       </div>
 
-      <div class="column right-pane">
-        <section class="panel">
+      <!-- Bottom Row: Chatbot (left) | Citations (right) -->
+      <div class="grid-bottom-row">
+        <section class="panel grid-item">
           <div class="panel-head">
             <div>
               <p class="eyebrow">Step 2</p>
@@ -156,6 +158,20 @@
             <div class="tool-chip" id="tool-chip">Tool: file_search</div>
             <button type="button" class="ghost" id="tts-button">🔈 Play answer</button>
             <div id="answer-text" class="answer-body"></div>
+          </div>
+        </section>
+
+        <section class="panel grid-item">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Source References</p>
+              <h2>Citations</h2>
+              <p class="hint">Click any citation to view the referenced text.</p>
+            </div>
+            <div class="badge">References</div>
+          </div>
+          <div id="citations-panel" class="citations-panel">
+            <p class="hint">Citations will appear here after asking a question.</p>
             <div id="citations" class="citations"></div>
             <div id="snippet-box" class="snippet-box hidden">
               <div class="doc-text-head">
@@ -164,21 +180,6 @@
               </div>
               <div id="doc-text" class="doc-text-body">Click a citation to see the referenced text.</div>
             </div>
-          </div>
-        </section>
-
-        <section class="panel compact-panel">
-          <div class="panel-head">
-            <div>
-              <p class="eyebrow">How it works</p>
-              <h2>Tech & flow</h2>
-              <p class="hint">Overview so you know the moving parts.</p>
-            </div>
-            <div class="badge">Guide</div>
-          </div>
-          <div class="flow">
-            <p><strong>Tech stack:</strong> Vanilla HTML/CSS/JS in-browser, OpenAI Responses API with <code>file_search</code>, vector stores, file uploads.</p>
-            <p><strong>Flow:</strong> (1) Create vector store → (2) Upload file (<code>purpose: assistants</code>) → (3) Attach file to vector store → (4) Ask via <code>/v1/responses</code> with <code>tools: file_search</code> → (5) Display answer with citations; click a citation to fetch/show the snippet.</p>
           </div>
         </section>
       </div>
