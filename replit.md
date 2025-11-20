@@ -34,6 +34,8 @@ This is a fully functional conversational search application using RAG (Retrieva
   - Added .gitignore for Python
   - Created replit.md documentation
   - Set up workflow for running the server
+  - Fixed API key loading to prioritize Replit Secrets over .env file
+  - Added required `OpenAI-Beta: assistants=v2` header for vector store API calls
 
 ## How It Works
 1. **Create vector store**: POST to OpenAI to create a vector store

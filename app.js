@@ -246,7 +246,8 @@ async function apiPost(path, body) {
     method: "POST",
     headers: {
       Authorization: `Bearer ${state.apiKey}`,
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
+      "OpenAI-Beta": "assistants=v2"
     },
     body: JSON.stringify(body)
   });
