@@ -5,7 +5,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PORT = int(os.environ.get("PORT", "8000"))
+PORT = int(os.environ.get("PORT", "5000"))
 
 
 def load_env_key():
@@ -49,4 +49,5 @@ if __name__ == "__main__":
     os.chdir(ROOT)
     with ThreadingHTTPServer(("0.0.0.0", PORT), Handler) as httpd:
         print(f"Serving on http://localhost:{PORT}")
+        print(f"Note: In Replit, access via the webview preview")
         httpd.serve_forever()
