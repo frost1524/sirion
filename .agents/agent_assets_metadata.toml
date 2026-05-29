@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "z3BG6OFC-NM51sz-8kSp-"
+uri = "file://README.md"
+type = "text"
+title = "Contract QA — README"
